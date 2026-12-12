@@ -52,6 +52,20 @@ h1{font-size:26px;margin:2px 0 12px}
 .mt.on{background:var(--fg);color:var(--bg)}
 .sub{font-size:14px;color:var(--mut);margin:8px 0 0}
 p.n{padding:10px 12px;border-left:4px solid var(--red);background:var(--card);border-radius:6px}
+.pic{margin:24px 0 8px -40px}
+.pic svg{display:block;width:100%;height:auto;max-height:220px;color:var(--fg)}
+.pic .l{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.pic .l.h{stroke:var(--red);stroke-opacity:1}
+.pic .b,.pic .hd{fill:currentColor;fill-opacity:.22;stroke:currentColor;stroke-opacity:.45;stroke-width:2}
+.pic .kn{fill:var(--red)}
+.pic .hh{stroke:var(--red);stroke-opacity:1;stroke-width:4}
+.pic .a{fill:none;stroke:var(--red);stroke-width:3;stroke-dasharray:6 4}
+.pic .am{fill:var(--red)}
+.pic .br{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
+.pic text{font:600 12px system-ui,sans-serif;fill:var(--mut)}
+.pic .th{fill:var(--red)}
+.pic .du{font-size:12px;font-weight:700;fill:var(--fg);text-anchor:middle}
+li.done .pic{display:none}
 ol{list-style:none;margin:0;padding:0;counter-reset:s}
 li{counter-increment:s;position:relative;padding:14px 12px 14px 52px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
@@ -97,7 +111,7 @@ bew:{t:'Bewusstlos',i:'😵',s:[
 'Kopf überstrecken (Kinn anheben, Hand an die Stirn), bis 10 Sek. hören, fühlen, sehen. <b>Säugling:</b> Kopf nur neutral halten.',
 '<b>Atmet normal:</b> stabile Seitenlage, zudecken, Atmung ständig kontrollieren.',
 '<b>Keine / keine normale Atmung (z. B. Schnappatmung):</b> sofort Reanimation.'],go:[['sei','Atmet normal: Seitenlage'],['rea','Atmet nicht normal: Reanimation',1]]},
-sei:{t:'Stabile Seitenlage',i:'🛌',s:[
+sei:{t:'Stabile Seitenlage',i:'🛌',img:1,s:[
 'Neben der Person knien, Brille abnehmen, Beine strecken.',
 '<b>Nahen Arm</b> angewinkelt nach oben legen, Handfläche nach oben.',
 '<b>Fernen Arm</b> vor der Brust kreuzen, Handrücken an die nahe Wange legen und festhalten.',
@@ -169,6 +183,29 @@ not:{t:'Notruf-Schema',i:'📞',geo:1,s:[
 '<b>Welche</b> Verletzungen? Bewusstsein, Atmung. Bei Kindern: ungefähres Alter.',
 '<b>Nicht auflegen.</b> Auf Rückfragen warten.']}
 };
+/* ---------- Bilder Seitenlage (Ansicht von oben, Kopf links, Helfer unten) ---------- */
+const FIG=(()=>{
+ const pl=(p,h)=>`<polyline points="${p}" class="l${h?' h':''}"/>`;
+ const ar=(d,i)=>`<path d="${d}" class="a" marker-end="url(#ah${i})"/>`;
+ const tx=(x,y,t,h,e)=>`<text x="${x}" y="${y}" class="${h?'th':''}"${e?' text-anchor="end"':''}>${t}</text>`;
+ const back={fa:'66,52 105,44 140,44',na:'66,98 105,106 140,106',fl:'150,66 210,66 272,66',nl:'150,84 210,84 272,84'};
+ const sv=(i,body)=>`<svg viewBox="0 0 300 172" role="img" aria-label="Schritt ${i+1}"><defs><marker id="ah${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" class="am"/></marker></defs>${body}<text x="150" y="166" class="du">▲ DU kniest hier</text></svg>`;
+ const lying=(o,h)=>{o={...back,...o};h=h||{};return pl(o.fl,h.fl)+pl(o.nl,h.nl)+`<circle cx="34" cy="75" r="15" class="hd"/><rect x="54" y="56" width="98" height="38" rx="15" class="b"/>`+
+  pl(o.na,h.na)+pl(o.fa,h.fa)};
+ const s2={na:'66,94 66,132 30,132'}, s3={...s2,fa:'66,56 108,80 46,92'}, s4={...s3,fl:'150,66 202,60 214,78'};
+ const side=(h)=>pl('150,78 272,78')+pl('148,88 168,132 232,134',h==='leg')+pl('66,92 62,128 26,128')+
+  `<rect x="54" y="72" width="98" height="24" rx="11" class="b"/><circle cx="34" cy="86" r="15" class="hd${h==='head'?' hh':''}"/>`+pl('66,76 100,104 40,98',h==='head');
+ return [
+  sv(0,lying()+tx(178,40,'Beine gestreckt')),
+  sv(1,lying(s2,{na:1})+ar('M96,104 C92,122 80,130 74,132',1)+tx(78,150,'nach oben, Handfläche oben',1)),
+  sv(2,lying(s3,{fa:1})+ar('M112,40 C134,56 126,76 114,80',2)+tx(294,24,'über die Brust,',1,1)+tx(294,38,'Hand an die Wange',1,1)),
+  sv(3,lying(s4,{fl:1})+`<circle cx="202" cy="60" r="7" class="kn"/>`+tx(294,38,'Knie hoch, Fuß am Boden',1,1)),
+  sv(4,lying(s4)+`<circle cx="202" cy="60" r="7" class="kn"/>`+ar('M210,66 C228,90 228,118 212,142',4)+tx(198,128,'am Knie',1,1)+tx(198,142,'zu dir ziehen',1,1)),
+  sv(5,side('head')+tx(6,30,'Kopf überstreckt, Mund zum Boden,',1)+tx(6,44,'Hand unter der Wange',1)+tx(294,152,'Hüfte rechtwinklig',0,1)),
+  sv(6,side()+`<path d="M8,104 q6,6 0,12 M16,102 q8,8 0,16" class="br"/>`+tx(150,30,'Atmung ständig prüfen',1))
+ ];
+})();
+P.sei.img=FIG;
 const SUB={Kind:'1 J. bis Pubertät','Säugling':'unter 1 Jahr'};
 const KF={Erwachsene:[['Handballen','Brustmitte'],['5–6 cm','tief'],['30 : 2','Drücken : Beatmen']],
 Kind:[['1 Hand','Brustmitte'],['⅓','Brustkorbtiefe'],['5× zuerst','dann 30 : 2']],
@@ -250,7 +287,7 @@ function render(){
    '<button class="mt" id="mt"></button><p class="sub" id="sub"></p></div>':'')+
   (p.n?'<p class="n">'+p.n+'</p>':'')+
   (p.geo?'<button class="go" id="loc">📍 Meinen Standort anzeigen</button><p id="geo"></p>':'')+
-  '<ol>'+st.map((s,i)=>{const k=id+'|'+tn+'|'+i;return `<li data-k="${k}"${done.has(k)?' class="done"':''}>${s}</li>`}).join('')+'</ol>'+
+  '<ol>'+st.map((s,i)=>{const k=id+'|'+tn+'|'+i;return `<li data-k="${k}"${done.has(k)?' class="done"':''}>${p.img&&p.img[i]?'<div class="pic">'+p.img[i]+'</div>':''}${s}</li>`}).join('')+'</ol>'+
   (p.go?p.go.map(g=>`<a class="go${g[2]?' red':''}" href="#${g[0]}">${g[1]} ›</a>`).join(''):'');
  if(id==='rea'){ui();if(run)timer()}
 }
