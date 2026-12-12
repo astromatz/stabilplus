@@ -6,12 +6,13 @@ Offline-Spickzettel für Ersthelfer. Läuft im Handy-Browser, braucht nach dem e
 
 ## Inhalt
 
-- Reanimation (Erwachsene, Kind, Säugling) mit Metronom (110/min)
-- Bewusstlosigkeit und stabile Seitenlage
+- Reanimation (Erwachsene, Kind, Säugling) mit Takt (110/min), Zähler 1–30, Beatmungspause (30:2) oder „Nur drücken“, Laufzeit und Hinweis zum Helferwechsel alle 2 Min.
+- Bewusstlosigkeit mit Entscheidung „Atmet normal / atmet nicht normal“
+- Stabile Seitenlage Schritt für Schritt
 - Starke Blutung und Druckverband
 - Ersticken (Erwachsene, Kind, Säugling)
 - Herzinfarkt, Schlaganfall (BE-FAST), schwere Allergie, Schock
-- Lage-Check und Notruf-Schema
+- Lage-Check und Notruf-Schema mit Standortanzeige (GPS, funktioniert offline)
 - Fester Button „112 anrufen“ oben auf jeder Seite
 - Schritte lassen sich antippen und abhaken
 
@@ -25,7 +26,7 @@ Offline-Spickzettel für Ersthelfer. Läuft im Handy-Browser, braucht nach dem e
 
 1. Alle Dateien im Hauptverzeichnis des Repositorys ablegen.
 2. Settings → Pages → Branch `main`, Ordner `/ (root)` → Save.
-3. Nach einer Änderung in `index.html` den Cache-Namen in `sw.js` hochzählen (z. B. `stabilplus-v2`), damit Geräte die neue Version laden.
+3. Nach einer Änderung den Cache-Namen in `sw.js` hochzählen (z. B. `stabilplus-v3`). Die Seite selbst lädt der Service Worker bei Internet immer frisch, die übrigen Dateien nur nach dem Hochzählen.
 
 ## Dateien
 
@@ -35,6 +36,7 @@ Offline-Spickzettel für Ersthelfer. Läuft im Handy-Browser, braucht nach dem e
 | `manifest.webmanifest` | Name und Icon für die Installation |
 | `sw.js` | Service Worker für den Offline-Betrieb |
 | `icon.svg` | App-Icon |
+| `icon-180.png`, `icon-192.png`, `icon-512.png` | App-Icon als PNG für iPhone-Homescreen und Android-Installation |
 
 Die Protokolle stehen als Daten (`const P`) am Anfang des Skripts in `index.html` und lassen sich dort direkt bearbeiten.
 

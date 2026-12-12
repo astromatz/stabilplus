@@ -2,42 +2,70 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#c8102e">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Stabil+">
 <meta name="description" content="Stabil+: Offline-Spickzettel für Ersthelfer: Reanimation, Blutung, Ersticken, Schlaganfall u. a.">
 <title>Stabil+ Ersthelfer</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
 :root{--bg:#f6f5f2;--fg:#1b1b1b;--card:#fff;--line:#d9d6cf;--red:#c8102e;--mut:#5b5b5b;--ok:#1f7a45}
 @media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#f0eee9;--card:#1f1f1f;--line:#363636;--red:#d3213a;--mut:#a8a8a8;--ok:#2f9a5d}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 header{position:sticky;top:0;z-index:5;background:var(--red);padding-top:env(safe-area-inset-top,0px)}
-.sos{display:block;color:#fff;text-align:center;font-weight:700;font-size:22px;padding:14px;text-decoration:none}
+.sos{display:block;color:#fff;text-align:center;font-weight:700;font-size:22px;padding:12px 14px 10px;text-decoration:none;line-height:1.2}
+.sos small{display:block;font-size:13px;font-weight:500;opacity:.9}
 main{max-width:640px;margin:0 auto;padding:14px 14px 8px}
+.hint{margin:0 0 12px;color:var(--mut);font-size:15px}
+.hint a{color:inherit}
+.big{display:flex;align-items:center;gap:14px;margin-bottom:10px;padding:16px;border-radius:14px;text-decoration:none;font-weight:700;font-size:20px;line-height:1.25;border:2px solid var(--fg);color:inherit;background:var(--card)}
+.big.red{background:var(--red);border-color:var(--red);color:#fff}
+.big b{font-size:34px}
+.big small{display:block;font-weight:500;font-size:15px;opacity:.85}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:18px 0 8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid a{display:flex;flex-direction:column;gap:4px;min-height:92px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;font-weight:600}
+.grid a{display:flex;flex-direction:column;gap:4px;min-height:84px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;font-weight:600}
 .grid b{font-size:26px}
-.back{display:inline-block;margin:0 0 6px;padding:6px 0;color:var(--mut);text-decoration:none}
-h1{font-size:24px;margin:4px 0 12px}
+.back{display:inline-block;margin:0 0 4px;padding:10px 16px 10px 0;color:var(--mut);text-decoration:none;font-size:17px}
+h1{font-size:26px;margin:2px 0 12px}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
-.tabs button{flex:1;padding:12px 4px;font:inherit;font-weight:600;border:2px solid var(--line);border-radius:10px;background:var(--card);color:inherit}
+.tabs button{flex:1;padding:10px 4px;font:inherit;font-weight:700;border:2px solid var(--line);border-radius:10px;background:var(--card);color:inherit;line-height:1.2}
+.tabs small{display:block;font-weight:500;font-size:12px;opacity:.8}
 .tabs .on{border-color:var(--red);background:var(--red);color:#fff}
+.kf{display:flex;gap:6px;margin-bottom:10px}
+.kf div{flex:1;padding:8px 4px;text-align:center;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.2}
+.kf b{display:block;font-size:19px;color:var(--fg)}
+.cpr{margin-bottom:14px;padding:12px;border:2px solid var(--fg);border-radius:14px;background:var(--card)}
+.disp{display:flex;align-items:center;gap:12px;min-height:96px;padding:6px 4px;border-radius:10px;cursor:pointer}
+.disp.p{animation:p .25s}
+@keyframes p{from{background:rgba(200,16,46,.35)}to{background:transparent}}
+#cnt{min-width:2.2ch;font-size:72px;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.disp div{flex:1}
+#lbl{display:block;font-size:22px;font-weight:700}
+#tim{display:block;color:var(--mut);font-size:16px;font-variant-numeric:tabular-nums}
+#tim.w{color:var(--red);font-weight:700}
+.disp.br #cnt,.disp.br #lbl{color:var(--red)}
+.mode{display:flex;gap:6px;margin:8px 0}
+.mode button{flex:1;padding:10px 4px;font:inherit;font-size:16px;font-weight:600;border:2px solid var(--line);border-radius:10px;background:none;color:inherit}
+.mode .on{border-color:var(--fg)}
+.mt{display:block;width:100%;padding:18px;font:inherit;font-size:21px;font-weight:800;border-radius:12px;border:0;background:var(--red);color:#fff}
+.mt.on{background:var(--fg);color:var(--bg)}
+.sub{font-size:14px;color:var(--mut);margin:8px 0 0}
+p.n{padding:10px 12px;border-left:4px solid var(--red);background:var(--card);border-radius:6px}
 ol{list-style:none;margin:0;padding:0;counter-reset:s}
 li{counter-increment:s;position:relative;padding:14px 12px 14px 52px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
 li.done{opacity:.45}
 li.done::before{content:"✓";background:var(--ok);color:#fff}
-.go,.mt{display:block;width:100%;margin:12px 0;padding:14px;font:inherit;font-weight:700;border-radius:10px;text-align:center;text-decoration:none;border:2px solid var(--fg);background:none;color:inherit}
-.mt.on{background:var(--fg);color:var(--bg)}
-#dot{display:inline-block;width:14px;height:14px;margin-right:8px;border-radius:50%;background:var(--red);vertical-align:middle;opacity:.35}
-#dot.p{animation:p .3s}
-@keyframes p{from{opacity:1;transform:scale(1.6)}to{opacity:.35}}
-@media(prefers-reduced-motion:reduce){#dot.p{animation:none;opacity:1}}
+.go{display:block;width:100%;margin:10px 0;padding:16px;font:inherit;font-size:19px;font-weight:700;border-radius:12px;text-align:center;text-decoration:none;border:2px solid var(--fg);background:none;color:inherit}
+.go.red{background:var(--red);border-color:var(--red);color:#fff}
+#geo{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.disp.p{animation:none}}
 footer{max-width:640px;margin:0 auto;padding:12px 14px calc(20px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:13px}
 </style></head><body>
-<header><a class="sos" href="tel:112">🚨 112 anrufen</a></header>
+<header><a class="sos" href="tel:112">🚨 112 anrufen<small>Lautsprecher an, dann Hände frei</small></a></header>
 <main id="m"></main>
-<footer>Gedächtnisstütze, ersetzt keinen Erste-Hilfe-Kurs. Eigene Kurzfassung nach DGUV Information 204-008 (03/2023) und ERC-Leitlinien 2021. Alle Angaben ohne Gewähr. Funktioniert offline.</footer>
+<footer>Gedächtnisstütze, ersetzt keinen Erste-Hilfe-Kurs. Eigene Kurzfassung nach DGUV Information 204-008 (03/2023) und ERC-Leitlinien 2021. Alle Angaben ohne Gewähr. Funktioniert offline. Schritte lassen sich antippen und abhaken.</footer>
 <script>
 const P={
 rea:{t:'Reanimation',i:'❤️',v:{
@@ -68,14 +96,22 @@ bew:{t:'Bewusstlos',i:'😵',s:[
 'Keine Reaktion: laut um Hilfe rufen, <b>112</b> (Lautsprecher).',
 'Kopf überstrecken (Kinn anheben, Hand an die Stirn), bis 10 Sek. hören, fühlen, sehen. <b>Säugling:</b> Kopf nur neutral halten.',
 '<b>Atmet normal:</b> stabile Seitenlage, zudecken, Atmung ständig kontrollieren.',
-'<b>Keine / keine normale Atmung (z. B. Schnappatmung):</b> sofort Reanimation.'],go:['rea','Weiter: Reanimation']},
+'<b>Keine / keine normale Atmung (z. B. Schnappatmung):</b> sofort Reanimation.'],go:[['sei','Atmet normal: Seitenlage'],['rea','Atmet nicht normal: Reanimation',1]]},
+sei:{t:'Stabile Seitenlage',i:'🛌',s:[
+'Neben der Person knien, Brille abnehmen, Beine strecken.',
+'<b>Nahen Arm</b> angewinkelt nach oben legen, Handfläche nach oben.',
+'<b>Fernen Arm</b> vor der Brust kreuzen, Handrücken an die nahe Wange legen und festhalten.',
+'<b>Fernes Bein</b> am Knie beugen, Fuß bleibt am Boden.',
+'Am Knie die Person <b>zu sich herüberdrehen</b>. Oberes Bein so legen, dass die Hüfte rechtwinklig gebeugt ist.',
+'<b>Kopf überstrecken</b>, Mund leicht öffnen und zum Boden richten. Hand unter der Wange so legen, dass der Kopf überstreckt bleibt.',
+'Zudecken, <b>Atmung ständig prüfen</b>. 112 verständigt?'],go:[['rea','Atmet nicht mehr normal: Reanimation',1]]},
 blu:{t:'Starke Blutung',i:'🩸',s:[
 'Einmalhandschuhe an (Verbandkasten). Bei starker Blutung <b>112</b>.',
 'Sofort <b>Kompresse oder sauberes Tuch fest auf die Wunde</b> pressen. Arm/Bein hochhalten.',
 '<b>Druckverband:</b> 1. Päckchen auflegen, 2. Päckchen <b>original verpackt</b> als Druckpolster darauf, fest wickeln.',
 'Hinlegen, mit Rettungsdecke zudecken (Silber zur Person), Beine etwas hoch. Betreuen.',
 'Blutet der Verband stark durch: mit Händen (Handschuhe) fest weiterdrücken. Leichte Verfärbung ist okay.',
-'<b>Amputat:</b> erst die Person versorgen. Amputat nicht säubern, nicht abbinden, in steriles Tuch wickeln, dem Rettungsdienst mitgeben.']},
+'<b>Amputat:</b> erst die Person versorgen. Amputat nicht säubern, nicht abbinden, in steriles Tuch wickeln, dem Rettungsdienst mitgeben.'],go:[['sch','Weiter: Schock']]},
 ers:{t:'Ersticken',i:'😮‍💨',v:{
 Erwachsene:[
 '<b>Hustet</b> die Person: zum kräftigen Weiterhusten auffordern.',
@@ -93,75 +129,146 @@ Kind:[
 'Bauchlage auf dem Unterarm, Kopf tiefer als Rumpf, gestützt: bis 5 Rückenschläge.',
 'Dann Rückenlage, Kopf tief: bis 5 <b>Brustkorbkompressionen</b>. <b>Kein Oberbauchgriff!</b>',
 'Im Wechsel weiter. <b>112</b> rufen.',
-'Bewusstlos: Reanimation (Säugling).']}},
+'Bewusstlos: Reanimation (Säugling).']},go:[['rea','Bewusstlos: Reanimation',1]]},
 hi:{t:'Herzinfarkt',i:'💔',n:'Druck/Schmerz hinter dem Brustbein (Ausstrahlung in Arm, Kiefer, Oberbauch), blassgrau, Schweiß, Angst, Übelkeit.',s:[
 '<b>112</b> sofort (oder anrufen lassen).',
 'Oberkörper hoch lagern, enge Kleidung öffnen.',
 'Beruhigen, abschirmen, nicht allein lassen.',
 'AED holen lassen.',
-'Bewusstlos und keine Atmung: Reanimation.']},
+'Bewusstlos und keine Atmung: Reanimation.'],go:[['bew','Reagiert nicht mehr?'],['rea','Keine Atmung: Reanimation',1]]},
 sl:{t:'Schlaganfall',i:'🧠',n:'<b>BE-FAST:</b> Balance (Schwindel), Eyes (Sehstörung), Face (Gesicht hängt), Arms (Arm sinkt ab), Speech (Sprache), Time (sofort 112).',s:[
 '<b>112</b> – jede Minute zählt.',
 'Uhrzeit des ersten Symptoms notieren, dem Rettungsdienst nennen.',
 'Oberkörper hoch (ca. 30–45°), gelähmte Körperteile polstern.',
 'Nichts essen oder trinken geben.',
 'Bewusstlos mit Atmung: Seitenlage. Keine Atmung: Reanimation.',
-'Nicht allein lassen.']},
+'Nicht allein lassen.'],go:[['sei','Bewusstlos, atmet: Seitenlage'],['rea','Keine Atmung: Reanimation',1]]},
 al:{t:'Schwere Allergie',i:'🐝',n:'Kribbeln im Mund, Quaddeln/Juckreiz, Atemnot, Schwellung Gesicht/Hals, Kreislaufkollaps.',s:[
 '<b>112</b> sofort.',
 'Auslöser stoppen (z. B. Wespenstachel entfernen).',
 '<b>Adrenalin-Autoinjektor</b> vorhanden? Sofort anwenden (Außenseite Oberschenkel), beim Anwenden helfen.',
 'Atemnot: Oberkörper hoch. Kreislaufschwäche: hinlegen, Beine hoch.',
 'Warm halten, betreuen. Keine Besserung nach 5–15 Min.: zweite Injektion, falls vorhanden.',
-'Bewusstlos: Seitenlage bzw. Reanimation.']},
+'Bewusstlos: Seitenlage bzw. Reanimation.'],go:[['sei','Bewusstlos, atmet: Seitenlage'],['rea','Keine Atmung: Reanimation',1]]},
 sch:{t:'Schock',i:'🥶',n:'Blass, kalter Schweiß, schneller schwacher Puls, Unruhe, Frieren.',s:[
 '<b>112</b> rufen.',
 'Hinlegen, <b>Beine ca. 20 cm</b> hoch. <b>Nicht</b> bei Atemnot oder Herzbeschwerden (dann Oberkörper hoch).',
 'Mit Rettungsdecke (Silber zur Person) oder Decke warm halten, auch von unten.',
 'Nicht trinken lassen. Blutung stillen.',
-'Betreuen, Bewusstsein und Atmung kontrollieren.']},
+'Betreuen, Bewusstsein und Atmung kontrollieren.'],go:[['bew','Reagiert nicht mehr?']]},
 chk:{t:'Lage-Check',i:'🔎',s:[
 '<b>Eigenschutz:</b> Gefahr? Unfallstelle sichern (Warnweste, Warndreieck innerorts ca. 50 m, außerorts ca. 100 m).',
 'Akute Gefahr: Person aus dem Gefahrenbereich retten.',
 '<b>112</b> wählen (Lautsprecher), lieber früh als spät.',
 'Umstehende <b>direkt ansprechen</b>: AED und Verbandkasten holen, Rettungsdienst einweisen.',
-'Verletzte ansprechen, Bewusstsein prüfen.'],go:['bew','Weiter: Bewusstlos?']},
-not:{t:'Notruf-Schema',i:'📞',s:[
+'Verletzte ansprechen, Bewusstsein prüfen.'],go:[['bew','Weiter: Person reagiert nicht?']]},
+not:{t:'Notruf-Schema',i:'📞',geo:1,s:[
 '<b>Wo?</b> Ort, Straße, Hausnummer, Zufahrt, Stockwerk. Zuerst!',
 '<b>Was</b> ist passiert?',
 '<b>Wie viele</b> Betroffene?',
 '<b>Welche</b> Verletzungen? Bewusstsein, Atmung. Bei Kindern: ungefähres Alter.',
 '<b>Nicht auflegen.</b> Auf Rückfragen warten.']}
 };
+const SUB={Kind:'1 J. bis Pubertät','Säugling':'unter 1 Jahr'};
+const KF={Erwachsene:[['Handballen','Brustmitte'],['5–6 cm','tief'],['30 : 2','Drücken : Beatmen']],
+Kind:[['1 Hand','Brustmitte'],['⅓','Brustkorbtiefe'],['5× zuerst','dann 30 : 2']],
+'Säugling':[['2 Finger','Brustmitte'],['ca. 4 cm','tief'],['5× zuerst','dann 30 : 2']]};
 const $=s=>document.querySelector(s);
-let tab=0,mt=0,ac,wl;
-function tick(){
- try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.05)}catch(e){}
- const d=$('#dot');if(d){d.classList.remove('p');void d.offsetWidth;d.classList.add('p')}
+const BPM=110,BEAT=60/BPM,BREATH=7;
+let tab=0,ac,wl,run=0,mode=0,n=0,ph='push',nextT=0,brEnd=0,t0=0,loopIv,timIv;
+const done=new Set();
+
+/* ---------- Takt (Audio-Uhr, vorausgeplant) ---------- */
+const now=()=>ac?ac.currentTime:performance.now()/1000;
+function beep(t,f,len,vol){
+ if(!ac)return;
+ try{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+len);
+ o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len+.02)}catch(e){}
 }
-function metro(){
- if(mt){clearInterval(mt);mt=0;if(wl)wl.release().catch(()=>{});wl=0}
- else{tick();mt=setInterval(tick,545);if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>wl=l).catch(()=>{})}
- const b=$('#mt');if(b){b.classList.toggle('on',!!mt);$('#ml').textContent=mt?'Takt aus':'Takt an (110/min)'}
+function at(t,fn){setTimeout(fn,Math.max(0,(t-now())*1000))}
+function show(c,l,br){const d=$('#disp');if(!d)return;$('#cnt').textContent=c;$('#lbl').textContent=l;d.classList.toggle('br',!!br);if(!br){d.classList.remove('p');void d.offsetWidth;d.classList.add('p')}}
+function loop(){
+ const ahead=now()+.12;
+ while(nextT<ahead){
+  if(ph==='push'){
+   n++;const k=n,last=mode===0&&n===30;
+   beep(nextT,last?1500:1000,.07,.7);
+   at(nextT,()=>show(k,mode===1?'Drücken':last?'gleich beatmen':'Drücken',0));
+   nextT+=BEAT;
+   if(last){ph='br';const s=nextT;brEnd=s+BREATH;beep(s,520,.18,.7);beep(s+.25,520,.18,.7);
+    for(let i=0;i<BREATH;i++)at(s+i,()=>{if(ph==='br')show(Math.ceil(brEnd-now()),'2× beatmen',1)});}
+  }else{
+   if(nextT<brEnd)nextT=brEnd;
+   if(nextT>=ahead)break;
+   ph='push';n=0;
+  }
+ }
+}
+function skip(){if(run&&ph==='br'){brEnd=nextT=now()+.05}}
+function timer(){const e=Math.floor((Date.now()-t0)/1000),t=$('#tim');if(!t)return;
+ const w=e>=120&&e%120<10;t.textContent=(w?'Helfer wechseln? · ':'')+Math.floor(e/60)+':'+String(e%60).padStart(2,'0')+' min';t.classList.toggle('w',w)}
+function lock(){if(run&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(l=>wl=l).catch(()=>{})}
+function start(){
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){ac=0}
+ run=1;n=0;ph='push';t0=Date.now();nextT=now()+.15;
+ loopIv=setInterval(loop,25);loop();timIv=setInterval(timer,500);timer();lock();ui();
+}
+function stop(){
+ run=0;clearInterval(loopIv);clearInterval(timIv);if(wl)wl.release().catch(()=>{});wl=0;
+ const d=$('#disp');if(d){d.classList.remove('br');$('#cnt').textContent='–';$('#lbl').textContent='bereit'}
+ ui();
+}
+function ui(){const b=$('#mt');if(!b)return;b.classList.toggle('on',!!run);b.textContent=run?'■ Stopp':'▶ Start: Takt 110/min';
+ document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',+x.dataset.mode===mode));
+ $('#sub').textContent=mode?'Nur drücken, ohne Pause. Für alle, die nicht beatmen können oder wollen.':'Nach 30 Schlägen Pause für 2 Beatmungen (7 Sek.). Antippen der Anzeige: sofort weiter drücken.'}
+document.addEventListener('visibilitychange',lock);
+
+/* ---------- Seiten ---------- */
+function home(){
+ const g=ks=>'<div class="grid">'+ks.map(k=>`<a href="#${k}"><b>${P[k].i}</b>${P[k].t}</a>`).join('')+'</div>';
+ return '<p class="hint">Zuerst: <a href="#chk">Eigenschutz</a> · <b>112</b> · dann helfen</p>'+
+ '<a class="big" href="#bew"><b>😵</b><span>Person reagiert nicht<small>Ansprechen, Atmung prüfen</small></span></a>'+
+ '<a class="big red" href="#rea"><b>❤️</b><span>Atmet nicht normal<small>Wiederbelebung mit Takt</small></span></a>'+
+ '<h2>Lebensgefahr</h2>'+g(['blu','ers'])+
+ '<h2>Erkennen und helfen</h2>'+g(['hi','sl','al','sch'])+
+ '<h2>Vorgehen</h2>'+g(['chk','not','sei']);
 }
 function render(){
  const id=location.hash.slice(1),p=P[id],m=$('#m');
- if(id!=='rea'&&mt)metro();
- if(!p){m.innerHTML='<h1>Stabil+</h1><div class="grid">'+Object.keys(P).map(k=>`<a href="#${k}"><b>${P[k].i}</b>${P[k].t}</a>`).join('')+'</div>';return}
+ if(id!=='rea'&&run)stop();
+ if(!p){m.innerHTML=home();return}
  const tabs=p.v?Object.keys(p.v):0;
  if(tab>=(tabs?tabs.length:1))tab=0;
- const st=tabs?p.v[tabs[tab]]:p.s;
- m.innerHTML='<a class="back" href="#">‹ Start</a><h1>'+p.t+'</h1>'+
-  (tabs?'<div class="tabs">'+tabs.map((t,i)=>`<button data-t="${i}" class="${i==tab?'on':''}">${t}</button>`).join('')+'</div>':'')+
-  (p.n?'<p>'+p.n+'</p>':'')+
-  (id==='rea'?`<button class="mt${mt?' on':''}" id="mt"><span id="dot"></span><span id="ml">${mt?'Takt aus':'Takt an (110/min)'}</span></button>`:'')+
-  '<ol>'+st.map(s=>'<li>'+s+'</li>').join('')+'</ol>'+
-  (p.go?`<a class="go" href="#${p.go[0]}">${p.go[1]}</a>`:'');
+ const tn=tabs?tabs[tab]:'',st=tabs?p.v[tn]:p.s;
+ m.innerHTML='<a class="back" href="#">‹ Start</a><h1>'+p.i+' '+p.t+'</h1>'+
+  (tabs?'<div class="tabs">'+tabs.map((t,i)=>`<button data-t="${i}" class="${i==tab?'on':''}">${t}${SUB[t]?'<small>'+SUB[t]+'</small>':''}</button>`).join('')+'</div>':'')+
+  (id==='rea'?'<div class="kf">'+KF[tn].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')+'</div>'+
+   `<div class="cpr"><div class="disp" id="disp"><span id="cnt">–</span><div><span id="lbl">bereit</span><span id="tim">Handy neben den Kopf legen</span></div></div>`+
+   '<div class="mode"><button data-mode="0">30 : 2</button><button data-mode="1">Nur drücken</button></div>'+
+   '<button class="mt" id="mt"></button><p class="sub" id="sub"></p></div>':'')+
+  (p.n?'<p class="n">'+p.n+'</p>':'')+
+  (p.geo?'<button class="go" id="loc">📍 Meinen Standort anzeigen</button><p id="geo"></p>':'')+
+  '<ol>'+st.map((s,i)=>{const k=id+'|'+tn+'|'+i;return `<li data-k="${k}"${done.has(k)?' class="done"':''}>${s}</li>`}).join('')+'</ol>'+
+  (p.go?p.go.map(g=>`<a class="go${g[2]?' red':''}" href="#${g[0]}">${g[1]} ›</a>`).join(''):'');
+ if(id==='rea'){ui();if(run)timer()}
+}
+function locate(){
+ const o=$('#geo');if(!navigator.geolocation){o.textContent='Standort wird von diesem Gerät nicht unterstützt.';return}
+ o.textContent='Standort wird ermittelt …';
+ navigator.geolocation.getCurrentPosition(p=>{const c=p.coords;
+  o.innerHTML=`<b>${c.latitude.toFixed(5)}, ${c.longitude.toFixed(5)}</b><br>Genauigkeit ca. ${Math.round(c.accuracy)} m. Dem Notruf vorlesen, wenn keine Adresse bekannt ist.`},
+  e=>{o.textContent='Standort nicht verfügbar ('+(e.code===1?'keine Berechtigung':'kein GPS-Signal')+'). Auf Straßenschilder, Hausnummern, Kilometerschilder achten.'},
+  {enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 }
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-t]');if(t){tab=+t.dataset.t;render();return}
- if(e.target.closest('#mt')){metro();return}
- const li=e.target.closest('li');if(li)li.classList.toggle('done');
+ const md=e.target.closest('[data-mode]');if(md){mode=+md.dataset.mode;if(mode===1)skip();ui();return}
+ if(e.target.closest('#mt')){run?stop():start();return}
+ if(e.target.closest('#disp')){if(!run)start();else skip();return}
+ if(e.target.closest('#loc')){locate();return}
+ const li=e.target.closest('li');if(li){li.classList.toggle('done');const k=li.dataset.k;done.has(k)?done.delete(k):done.add(k)}
 });
 addEventListener('hashchange',()=>{tab=0;render();scrollTo(0,0)});
 render();
