@@ -8,7 +8,7 @@ Offline-Spickzettel für Ersthelfer. Läuft im Handy-Browser, braucht nach dem e
 
 - Reanimation (Erwachsene, Kind, Säugling) mit Takt (110/min), Zähler 1–30, Beatmungspause (30:2) oder „Nur drücken“, Laufzeit und Hinweis zum Helferwechsel alle 2 Min.
 - Bewusstlosigkeit mit Entscheidung „Atmet normal / atmet nicht normal“
-- Stabile Seitenlage Schritt für Schritt
+- Stabile Seitenlage Schritt für Schritt, mit Bild zu jedem Schritt (Ansicht von oben, bewegtes Körperteil rot)
 - Starke Blutung und Druckverband
 - Ersticken (Erwachsene, Kind, Säugling)
 - Herzinfarkt, Schlaganfall (BE-FAST), schwere Allergie, Schock
@@ -26,7 +26,7 @@ Offline-Spickzettel für Ersthelfer. Läuft im Handy-Browser, braucht nach dem e
 
 1. Alle Dateien im Hauptverzeichnis des Repositorys ablegen.
 2. Settings → Pages → Branch `main`, Ordner `/ (root)` → Save.
-3. Nach einer Änderung den Cache-Namen in `sw.js` hochzählen (z. B. `stabilplus-v3`). Die Seite selbst lädt der Service Worker bei Internet immer frisch, die übrigen Dateien nur nach dem Hochzählen.
+3. Nach einer Änderung den Cache-Namen in `sw.js` hochzählen (aktuell `stabilplus-v3`, nächste Änderung `stabilplus-v4`). Die Seite selbst lädt der Service Worker bei Internet immer frisch, die übrigen Dateien nur nach dem Hochzählen.
 
 ## Dateien
 
@@ -38,7 +38,13 @@ Offline-Spickzettel für Ersthelfer. Läuft im Handy-Browser, braucht nach dem e
 | `icon.svg` | App-Icon |
 | `icon-180.png`, `icon-192.png`, `icon-512.png` | App-Icon als PNG für iPhone-Homescreen und Android-Installation |
 
-Die Protokolle stehen als Daten (`const P`) am Anfang des Skripts in `index.html` und lassen sich dort direkt bearbeiten.
+Die Protokolle stehen als Daten (`const P`) am Anfang des Skripts in `index.html` und lassen sich dort direkt bearbeiten. Die Bilder der Seitenlage erzeugt `FIG` direkt darunter, Tempo und Beatmungspause der Reanimation stehen in `BPM` und `BREATH`.
+
+## Offene Punkte
+
+- Inhalte mit den ERC-Leitlinien 2025 abgleichen (u. a. Technik der Herzdruckmassage beim Säugling).
+- Seitenlage-Text und -Bilder wurden neu erstellt und sind nicht fachlich geprüft.
+- Bilder der Seitenlage durch eigene Fotos ersetzen (gleiche Perspektive, Einverständnis der abgebildeten Person).
 
 ## Quellen und Hinweis
 
