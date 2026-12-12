@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<meta name="apple-mobile-web-app-title" content="Stabil+">
+<meta name="description" content="Stabil+: Offline-Spickzettel für Ersthelfer: Reanimation, Blutung, Ersticken, Schlaganfall u. a.">
+<title>Stabil+ Ersthelfer</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--bg:#f6f5f2;--fg:#1b1b1b;--card:#fff;--line:#d9d6cf;--red:#c8102e;--mut:#5b5b5b;--ok:#1f7a45}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#f0eee9;--card:#1f1f1f;--line:#363636;--red:#d3213a;--mut:#a8a8a8;--ok:#2f9a5d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:var(--red);padding-top:env(safe-area-inset-top,0px)}
+.sos{display:block;color:#fff;text-align:center;font-weight:700;font-size:22px;padding:14px;text-decoration:none}
+main{max-width:640px;margin:0 auto;padding:14px 14px 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid a{display:flex;flex-direction:column;gap:4px;min-height:92px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;font-weight:600}
+.grid b{font-size:26px}
+.back{display:inline-block;margin:0 0 6px;padding:6px 0;color:var(--mut);text-decoration:none}
+h1{font-size:24px;margin:4px 0 12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:12px 4px;font:inherit;font-weight:600;border:2px solid var(--line);border-radius:10px;background:var(--card);color:inherit}
+.tabs .on{border-color:var(--red);background:var(--red);color:#fff}
+ol{list-style:none;margin:0;padding:0;counter-reset:s}
+li{counter-increment:s;position:relative;padding:14px 12px 14px 52px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
+li.done{opacity:.45}
+li.done::before{content:"✓";background:var(--ok);color:#fff}
+.go,.mt{display:block;width:100%;margin:12px 0;padding:14px;font:inherit;font-weight:700;border-radius:10px;text-align:center;text-decoration:none;border:2px solid var(--fg);background:none;color:inherit}
+.mt.on{background:var(--fg);color:var(--bg)}
+#dot{display:inline-block;width:14px;height:14px;margin-right:8px;border-radius:50%;background:var(--red);vertical-align:middle;opacity:.35}
+#dot.p{animation:p .3s}
+@keyframes p{from{opacity:1;transform:scale(1.6)}to{opacity:.35}}
+@media(prefers-reduced-motion:reduce){#dot.p{animation:none;opacity:1}}
+footer{max-width:640px;margin:0 auto;padding:12px 14px calc(20px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:13px}
+</style></head><body>
+<header><a class="sos" href="tel:112">🚨 112 anrufen</a></header>
+<main id="m"></main>
+<footer>Gedächtnisstütze, ersetzt keinen Erste-Hilfe-Kurs. Eigene Kurzfassung nach DGUV Information 204-008 (03/2023) und ERC-Leitlinien 2021. Alle Angaben ohne Gewähr. Funktioniert offline.</footer>
+<script>
+const P={
+rea:{t:'Reanimation',i:'❤️',v:{
+Erwachsene:[
+'<b>112</b> anrufen (lassen), <b>AED</b> holen lassen – Umstehende direkt beauftragen.',
+'Harter Untergrund, Brustkorb frei. Druckpunkt: untere Hälfte des Brustbeins.',
+'<b>30× drücken:</b> 5–6 cm tief, 100–120/min, Brustkorb ganz entlasten.',
+'<b>2× beatmen:</b> Kopf überstrecken, Nase zu, je ca. 1 Sek. Nicht länger als 10 Sek. unterbrechen. Beatmung nicht möglich: nur drücken.',
+'Im Wechsel <b>30:2</b> weiter.',
+'<b>AED da:</b> einschalten, Elektroden kleben, Sprachanweisung folgen. Bei Schock niemanden berühren.',
+'Weiter bis Rettungsdienst übernimmt oder Lebenszeichen (Atmung, Bewegung, Husten): dann Seitenlage. Rechtzeitig ablösen lassen.'],
+Kind:[
+'Laut um Hilfe rufen. <b>AED</b> holen lassen.',
+'<b>Zuerst 5× beatmen</b> (Volumen dem Kind anpassen), dann Atmung prüfen.',
+'Keine Atmung: harte Unterlage, Brustkorb frei. Ein Handballen auf Brustkorbmitte, <b>30× drücken</b>, ca. 1/3 Tiefe, 100–120/min.',
+'<b>2× beatmen</b>, im Wechsel <b>30:2</b>.',
+'<b>Allein:</b> nach ca. 1 Min. kurz unterbrechen und <b>112</b> rufen (Lautsprecher). Sonst sofort 112.',
+'AED nach Sprachanweisung. Weiter bis Rettungsdienst oder Lebenszeichen.'],
+'Säugling':[
+'Laut um Hilfe rufen. Kopf in Neutralstellung.',
+'<b>Zuerst 5× beatmen:</b> Mund <b>und</b> Nase gleichzeitig umschließen, nur kleine Atemzüge.',
+'Keine Atmung: harte Unterlage. <b>Zwei Finger</b> auf Brustkorbmitte, <b>30× drücken</b>, ca. 1/3 Tiefe (ca. 4 cm), 100–120/min.',
+'<b>2× beatmen</b>, im Wechsel <b>30:2</b>.',
+'<b>Allein:</b> nach ca. 1 Min. kurz unterbrechen und <b>112</b> rufen.',
+'Weiter bis Rettungsdienst oder Lebenszeichen, dann Seitenlage.']}},
+bew:{t:'Bewusstlos',i:'😵',s:[
+'Laut ansprechen („Hallo, hören Sie mich?“), kräftig an den Schultern fassen. <b>Säugling/Kleinkind: nie schütteln!</b>',
+'Keine Reaktion: laut um Hilfe rufen, <b>112</b> (Lautsprecher).',
+'Kopf überstrecken (Kinn anheben, Hand an die Stirn), bis 10 Sek. hören, fühlen, sehen. <b>Säugling:</b> Kopf nur neutral halten.',
+'<b>Atmet normal:</b> stabile Seitenlage, zudecken, Atmung ständig kontrollieren.',
+'<b>Keine / keine normale Atmung (z. B. Schnappatmung):</b> sofort Reanimation.'],go:['rea','Weiter: Reanimation']},
+blu:{t:'Starke Blutung',i:'🩸',s:[
+'Einmalhandschuhe an (Verbandkasten). Bei starker Blutung <b>112</b>.',
+'Sofort <b>Kompresse oder sauberes Tuch fest auf die Wunde</b> pressen. Arm/Bein hochhalten.',
+'<b>Druckverband:</b> 1. Päckchen auflegen, 2. Päckchen <b>original verpackt</b> als Druckpolster darauf, fest wickeln.',
+'Hinlegen, mit Rettungsdecke zudecken (Silber zur Person), Beine etwas hoch. Betreuen.',
+'Blutet der Verband stark durch: mit Händen (Handschuhe) fest weiterdrücken. Leichte Verfärbung ist okay.',
+'<b>Amputat:</b> erst die Person versorgen. Amputat nicht säubern, nicht abbinden, in steriles Tuch wickeln, dem Rettungsdienst mitgeben.']},
+ers:{t:'Ersticken',i:'😮‍💨',v:{
+Erwachsene:[
+'<b>Hustet</b> die Person: zum kräftigen Weiterhusten auffordern.',
+'Kein wirksamer Husten: Oberkörper vorbeugen, bis 5 kräftige <b>Schläge zwischen die Schulterblätter</b>.',
+'Ohne Erfolg: bis 5× <b>Oberbauchkompression</b> (von hinten, Faust unter dem Brustbein, ruckartig nach hinten oben). Nur letztes Mittel.',
+'Im Wechsel weiter. <b>112</b> rufen.',
+'<b>Bewusstlos:</b> sofort Reanimation.'],
+Kind:[
+'Hustet es: weiter husten lassen.',
+'Kleines Kind vornübergebeugt übers Knie, größeres vorbeugen und stützen: <b>nicht zu kräftige Schläge</b> zwischen die Schulterblätter.',
+'Ohne Erfolg (größeres Kind): bis 5× Oberbauchkompression. Nur letztes Mittel.',
+'Gut sichtbaren großen Fremdkörper mit den Fingern holen, Unsichtbares nie.',
+'<b>112</b> rufen. Bewusstlos: Reanimation (Kind).'],
+'Säugling':[
+'Bauchlage auf dem Unterarm, Kopf tiefer als Rumpf, gestützt: bis 5 Rückenschläge.',
+'Dann Rückenlage, Kopf tief: bis 5 <b>Brustkorbkompressionen</b>. <b>Kein Oberbauchgriff!</b>',
+'Im Wechsel weiter. <b>112</b> rufen.',
+'Bewusstlos: Reanimation (Säugling).']}},
+hi:{t:'Herzinfarkt',i:'💔',n:'Druck/Schmerz hinter dem Brustbein (Ausstrahlung in Arm, Kiefer, Oberbauch), blassgrau, Schweiß, Angst, Übelkeit.',s:[
+'<b>112</b> sofort (oder anrufen lassen).',
+'Oberkörper hoch lagern, enge Kleidung öffnen.',
+'Beruhigen, abschirmen, nicht allein lassen.',
+'AED holen lassen.',
+'Bewusstlos und keine Atmung: Reanimation.']},
+sl:{t:'Schlaganfall',i:'🧠',n:'<b>BE-FAST:</b> Balance (Schwindel), Eyes (Sehstörung), Face (Gesicht hängt), Arms (Arm sinkt ab), Speech (Sprache), Time (sofort 112).',s:[
+'<b>112</b> – jede Minute zählt.',
+'Uhrzeit des ersten Symptoms notieren, dem Rettungsdienst nennen.',
+'Oberkörper hoch (ca. 30–45°), gelähmte Körperteile polstern.',
+'Nichts essen oder trinken geben.',
+'Bewusstlos mit Atmung: Seitenlage. Keine Atmung: Reanimation.',
+'Nicht allein lassen.']},
+al:{t:'Schwere Allergie',i:'🐝',n:'Kribbeln im Mund, Quaddeln/Juckreiz, Atemnot, Schwellung Gesicht/Hals, Kreislaufkollaps.',s:[
+'<b>112</b> sofort.',
+'Auslöser stoppen (z. B. Wespenstachel entfernen).',
+'<b>Adrenalin-Autoinjektor</b> vorhanden? Sofort anwenden (Außenseite Oberschenkel), beim Anwenden helfen.',
+'Atemnot: Oberkörper hoch. Kreislaufschwäche: hinlegen, Beine hoch.',
+'Warm halten, betreuen. Keine Besserung nach 5–15 Min.: zweite Injektion, falls vorhanden.',
+'Bewusstlos: Seitenlage bzw. Reanimation.']},
+sch:{t:'Schock',i:'🥶',n:'Blass, kalter Schweiß, schneller schwacher Puls, Unruhe, Frieren.',s:[
+'<b>112</b> rufen.',
+'Hinlegen, <b>Beine ca. 20 cm</b> hoch. <b>Nicht</b> bei Atemnot oder Herzbeschwerden (dann Oberkörper hoch).',
+'Mit Rettungsdecke (Silber zur Person) oder Decke warm halten, auch von unten.',
+'Nicht trinken lassen. Blutung stillen.',
+'Betreuen, Bewusstsein und Atmung kontrollieren.']},
+chk:{t:'Lage-Check',i:'🔎',s:[
+'<b>Eigenschutz:</b> Gefahr? Unfallstelle sichern (Warnweste, Warndreieck innerorts ca. 50 m, außerorts ca. 100 m).',
+'Akute Gefahr: Person aus dem Gefahrenbereich retten.',
+'<b>112</b> wählen (Lautsprecher), lieber früh als spät.',
+'Umstehende <b>direkt ansprechen</b>: AED und Verbandkasten holen, Rettungsdienst einweisen.',
+'Verletzte ansprechen, Bewusstsein prüfen.'],go:['bew','Weiter: Bewusstlos?']},
+not:{t:'Notruf-Schema',i:'📞',s:[
+'<b>Wo?</b> Ort, Straße, Hausnummer, Zufahrt, Stockwerk. Zuerst!',
+'<b>Was</b> ist passiert?',
+'<b>Wie viele</b> Betroffene?',
+'<b>Welche</b> Verletzungen? Bewusstsein, Atmung. Bei Kindern: ungefähres Alter.',
+'<b>Nicht auflegen.</b> Auf Rückfragen warten.']}
+};
+const $=s=>document.querySelector(s);
+let tab=0,mt=0,ac,wl;
+function tick(){
+ try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.05)}catch(e){}
+ const d=$('#dot');if(d){d.classList.remove('p');void d.offsetWidth;d.classList.add('p')}
+}
+function metro(){
+ if(mt){clearInterval(mt);mt=0;if(wl)wl.release().catch(()=>{});wl=0}
+ else{tick();mt=setInterval(tick,545);if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>wl=l).catch(()=>{})}
+ const b=$('#mt');if(b){b.classList.toggle('on',!!mt);$('#ml').textContent=mt?'Takt aus':'Takt an (110/min)'}
+}
+function render(){
+ const id=location.hash.slice(1),p=P[id],m=$('#m');
+ if(id!=='rea'&&mt)metro();
+ if(!p){m.innerHTML='<h1>Stabil+</h1><div class="grid">'+Object.keys(P).map(k=>`<a href="#${k}"><b>${P[k].i}</b>${P[k].t}</a>`).join('')+'</div>';return}
+ const tabs=p.v?Object.keys(p.v):0;
+ if(tab>=(tabs?tabs.length:1))tab=0;
+ const st=tabs?p.v[tabs[tab]]:p.s;
+ m.innerHTML='<a class="back" href="#">‹ Start</a><h1>'+p.t+'</h1>'+
+  (tabs?'<div class="tabs">'+tabs.map((t,i)=>`<button data-t="${i}" class="${i==tab?'on':''}">${t}</button>`).join('')+'</div>':'')+
+  (p.n?'<p>'+p.n+'</p>':'')+
+  (id==='rea'?`<button class="mt${mt?' on':''}" id="mt"><span id="dot"></span><span id="ml">${mt?'Takt aus':'Takt an (110/min)'}</span></button>`:'')+
+  '<ol>'+st.map(s=>'<li>'+s+'</li>').join('')+'</ol>'+
+  (p.go?`<a class="go" href="#${p.go[0]}">${p.go[1]}</a>`:'');
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-t]');if(t){tab=+t.dataset.t;render();return}
+ if(e.target.closest('#mt')){metro();return}
+ const li=e.target.closest('li');if(li)li.classList.toggle('done');
+});
+addEventListener('hashchange',()=>{tab=0;render();scrollTo(0,0)});
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
