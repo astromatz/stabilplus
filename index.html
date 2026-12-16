@@ -79,7 +79,8 @@ footer{max-width:640px;margin:0 auto;padding:12px 14px calc(20px + env(safe-area
 </style></head><body>
 <header><a class="sos" href="tel:112">🚨 112 anrufen<small>Lautsprecher an, dann Hände frei</small></a></header>
 <main id="m"></main>
-<footer>Gedächtnisstütze, ersetzt keinen Erste-Hilfe-Kurs. Eigene Kurzfassung nach DGUV Information 204-008 (03/2023) und ERC-Leitlinien 2021. Alle Angaben ohne Gewähr. Funktioniert offline. Schritte lassen sich antippen und abhaken.</footer>
+<footer>Gedächtnisstütze, ersetzt keinen Erste-Hilfe-Kurs. Eigene Kurzfassung nach DGUV Information 204-008 (03/2023) und ERC-Leitlinien 2021. Alle Angaben ohne Gewähr. Funktioniert offline. Schritte lassen sich antippen und abhaken.
+<details><summary>Datenschutz</summary>Die App bindet keine fremden Dienste ein, setzt keine Cookies und speichert oder versendet weder Häkchen noch Standort. Den Standort ermittelt das Gerät erst, wenn du „Meinen Standort anzeigen“ antippst und es erlaubst. Je nach Gerät und Browser kann dessen Ortungsdienst (z. B. von Apple oder Google) dabei Daten über das Internet abfragen. Beim Laden sieht der Hoster GitHub Pages technisch bedingt die IP-Adresse.</details></footer>
 <script>
 const P={
 rea:{t:'Reanimation',i:'❤️',v:{
@@ -286,7 +287,7 @@ function render(){
    '<div class="mode"><button data-mode="0">30 : 2</button><button data-mode="1">Nur drücken</button></div>'+
    '<button class="mt" id="mt"></button><p class="sub" id="sub"></p></div>':'')+
   (p.n?'<p class="n">'+p.n+'</p>':'')+
-  (p.geo?'<button class="go" id="loc">📍 Meinen Standort anzeigen</button><p id="geo"></p>':'')+
+  (p.geo?'<button class="go" id="loc">📍 Meinen Standort anzeigen</button><p class="sub">In Gebäuden oder ohne Netz kann die Ortung ungenau sein oder ausfallen.</p><p id="geo"></p>':'')+
   '<ol>'+st.map((s,i)=>{const k=id+'|'+tn+'|'+i;return `<li data-k="${k}"${done.has(k)?' class="done"':''}>${p.img&&p.img[i]?'<div class="pic">'+p.img[i]+'</div>':''}${s}</li>`}).join('')+'</ol>'+
   (p.go?p.go.map(g=>`<a class="go${g[2]?' red':''}" href="#${g[0]}">${g[1]} ›</a>`).join(''):'');
  if(id==='rea'){ui();if(run)timer()}
