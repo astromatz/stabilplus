@@ -12,7 +12,7 @@ Offline-Spickzettel für Ersthelfer. Läuft im Handy-Browser, braucht nach dem e
 - Starke Blutung und Druckverband
 - Ersticken (Erwachsene, Kind, Säugling)
 - Herzinfarkt, Schlaganfall (BE-FAST), schwere Allergie, Schock
-- Lage-Check und Notruf-Schema mit Standortanzeige (GPS, funktioniert offline)
+- Lage-Check und Notruf-Schema mit Standortanzeige (per GPS auch offline möglich; in Gebäuden oder ohne Netz kann sie ungenau sein oder ausfallen)
 - Fester Button „112 anrufen“ oben auf jeder Seite
 - Schritte lassen sich antippen und abhaken
 
@@ -26,7 +26,7 @@ Offline-Spickzettel für Ersthelfer. Läuft im Handy-Browser, braucht nach dem e
 
 1. Alle Dateien im Hauptverzeichnis des Repositorys ablegen.
 2. Settings → Pages → Branch `main`, Ordner `/ (root)` → Save.
-3. Nach einer Änderung den Cache-Namen in `sw.js` hochzählen (aktuell `stabilplus-v3`, nächste Änderung `stabilplus-v4`). Die Seite selbst lädt der Service Worker bei Internet immer frisch, die übrigen Dateien nur nach dem Hochzählen.
+3. Nach einer Änderung den Cache-Namen in `sw.js` hochzählen (aktuell `stabilplus-v4`, nächste Änderung `stabilplus-v5`). Die Seite selbst lädt der Service Worker bei Internet immer frisch, die übrigen Dateien nur nach dem Hochzählen.
 
 ## Dateien
 
@@ -39,6 +39,15 @@ Offline-Spickzettel für Ersthelfer. Läuft im Handy-Browser, braucht nach dem e
 | `icon-180.png`, `icon-192.png`, `icon-512.png` | App-Icon als PNG für iPhone-Homescreen und Android-Installation |
 
 Die Protokolle stehen als Daten (`const P`) am Anfang des Skripts in `index.html` und lassen sich dort direkt bearbeiten. Die Bilder der Seitenlage erzeugt `FIG` direkt darunter, Tempo und Beatmungspause der Reanimation stehen in `BPM` und `BREATH`.
+
+## Datenschutz
+
+- Beim Öffnen spricht die App keinen fremden Server an: keine Web-Schriften, keine externen Bibliotheken, keine Analyse, keine Cookies (geprüft am 16.12.2026 in Chromium).
+- Häkchen und Standort werden weder gespeichert noch versendet.
+- Den Standort ermittelt das Gerät erst nach Antippen von „Meinen Standort anzeigen“ und nach Erlaubnis. Je nach Gerät und Browser kann dessen Ortungsdienst (z. B. von Apple oder Google) dabei Daten über das Internet abfragen.
+- Der Hoster GitHub Pages sieht beim Laden technisch bedingt die IP-Adresse.
+
+Derselbe Hinweis steht in der App unten unter „Datenschutz“.
 
 ## Offene Punkte
 
